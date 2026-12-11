@@ -261,6 +261,7 @@ test("manifest.json follows MV3 minimal permissions and all referenced assets ex
 
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.version, "1.0.0");
+  assert.equal(manifest.update_url, undefined, "Must not hardcode Chrome update_url");
   assert.deepEqual(manifest.permissions, ["storage"]);
   assert.equal(manifest.host_permissions, undefined);
 

@@ -165,6 +165,29 @@
     },
   };
 
+  function getUtmSource() {
+    return typeof navigator !== "undefined" &&
+      navigator.userAgent &&
+      navigator.userAgent.includes("Edg/")
+      ? "edge_addon"
+      : "chrome_extension";
+  }
+
+  function applyFooterUtmLinks() {
+    const utmSource = getUtmSource();
+    document.querySelectorAll(".footer-links a[href]").forEach((anchor) => {
+      try {
+        const url = new URL(anchor.getAttribute("href"));
+        url.searchParams.set("utm_source", utmSource);
+        url.searchParams.set("utm_medium", "extension_popup");
+        url.searchParams.set("utm_campaign", "ai_clean_copy");
+        anchor.href = url.toString();
+      } catch (_) {
+        // ignore invalid href
+      }
+    });
+  }
+
   function t(key) {
     const dict = I18N[prefs.lang] || I18N["zh-CN"];
     return dict[key] ?? I18N["zh-CN"][key] ?? key;
@@ -482,6 +505,7 @@
   }
 
   function init() {
+    applyFooterUtmLinks();
     bindEvents();
     const applyLoaded = () => {
       activeMode = prefs.defaultFormat || "word";

@@ -111,3 +111,22 @@ Tired of broken `**asterisks**`, DeepSeek `<think>` reasoning blocks, ChatGPT `�
 - `store-assets/screenshot-3-privacy-platforms-1280x800.png` — 1280×800 24-bit RGB
 - `store-assets/small-promo-tile-440x280.png` — 440×280 24-bit RGB
 - `store-assets/large-promo-tile-1400x560.png` — 1400×560 24-bit RGB (Chrome Marquee / Edge Large Promo Tile)
+
+---
+
+## 7. Microsoft Edge Partner Center 专属上架填写字段
+
+- **Search Terms（最多 7 个关键词，建议逐条填入）**：
+  1. `AI干净复制`
+  2. `ChatGPT复制Word`
+  3. `DeepSeek去星号`
+  4. `公众号排版`
+  5. `Markdown转Word`
+  6. `AI Clean Copy`
+  7. `PayForGPT`
+- **YouTube Video URL 填写提示**：
+  - **留空，严禁填写带广告或营销引流风险的 YouTube 链接**。Edge Partner Center 视频链接非必填项，直接提交本仓库提供的 1280×800 静态截图与 Promotional Tiles 即可避免视频外链广告/可用性审校风险。
+- **`MAIN` World 与只读权限认证说明（Certification Notes for Edge Reviewers）**：
+  > This extension **does NOT inject any `world: "MAIN"` content script** and requests **zero `host_permissions`**. `content/inject.js` runs strictly in the default `ISOLATED` world on ChatGPT, DeepSeek, Claude, and Gemini only to render the optional `✨ Clean Copy` pill below assistant replies. It performs **zero network interception (`fetch`/`XHR` hooks)** and reads the specific assistant response DOM node locally **only when the user explicitly clicks copy**, writing clean HTML/Markdown/Plain Text directly to the local clipboard. Zero data leaves the device.
+- **UTM 流量归因说明**：
+  - 弹窗页脚跳转链接自动识别 `navigator.userAgent.includes("Edg/")`：Microsoft Edge 下自动附加 `utm_source=edge_addon`，Chrome 下自动附加 `utm_source=chrome_extension`（`utm_medium=extension_popup&utm_campaign=ai_clean_copy`）。
